@@ -68,3 +68,6 @@ dialog{background:#fffcf7;color:#3b302b;border-color:#e8dfd3;box-shadow:0 20px 6
 
 /* Dashboard insights comparison panel */
 .dashboard-insights-card{background:linear-gradient(145deg,#fffdf9,#f8f1fb)}.dashboard-insights{display:grid;gap:8px}.dashboard-insights p{margin:0;padding:10px 12px;border-radius:12px;background:#f3ede5;color:#68584b;font-size:12px;line-height:1.5}.dashboard-completeness{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dashboard-completeness span{font-size:10px;background:#e7f3ef;color:#5b8077;border-radius:20px;padding:6px 8px}
+
+/* Phase 7 · Dashboard coverage visualization */
+.dashboard-completeness{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.coverage-item{display:grid;gap:5px;background:#e7f3ef;color:#5b8077;padding:9px 11px;border-radius:12px}.coverage-item>div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}.coverage-item b{font-size:11px;color:#5c8178}.coverage-item>i{height:7px;border-radius:20px;background:#cfe5dd;overflow:hidden;display:block}.coverage-item>i>em{display:block;height:100%;background:#76b9a6;border-radius:20px;min-width:0}
