@@ -60,23 +60,21 @@ function render(){let d=day(),k=sum("kcal"),p=sum("protein"),c=sum("carbs"),f=su
 el("mealList").innerHTML=d.meals.length?d.meals.map((m,i)=>'<article class="meal-item"><div class="meal-info"><strong>'+esc(m.name)+'</strong><p>'+esc(m.type)+' · P '+fmt(m.protein)+'g · C '+fmt(m.carbs)+'g · G '+fmt(m.fat)+'g</p><small>'+fmt(m.kcal)+' kcal'+(m.estimated?' · estimado':'')+'</small></div><div class="meal-actions"><button class="tiny" data-edit="'+i+'" aria-label="Editar">✎</button><button class="tiny danger" data-del="'+i+'" aria-label="Eliminar">×</button></div></article>').join(""):'<div class="empty-state">Registra tu primera comida para comenzar.</div>';
 el("mealList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEdit(+b.dataset.edit));el("mealList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("¿Eliminar este registro de comida?")){day().meals.splice(+b.dataset.del,1);save(db);render()}});
 let dates=[];for(let i=6;i>=0;i--){let dt=new Date();dt.setDate(dt.getDate()-i);dates.push(dt.toISOString().slice(0,10))}el("weekly").innerHTML=dates.map(date=>{let rec=db[date];return '<div class="week-row"><span>'+new Date(date+"T12:00:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric"})+'</span><span>'+ (rec?rec.meals.reduce((a,m)=>a+(+m.kcal||0),0)+" kcal · "+rec.meals.reduce((a,m)=>a+(+m.protein||0),0)+"g prot":"Sin registro")+'</span></div>'}).join("")}
-function normalizeFoodText(value){return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^(?:de|del|la|el|los|las)\s+/,"").replace(/\s+(?:de|del|la|el|los|las)\s+/g," ")}
+function normalizeFoodText(value){return value.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9\\s]/g," ").replace(/\\s+/g," ").trim().replace(/^(?:de|del|la|el|los|las)\\s+/,"").replace(/\\s+(?:de|del|la|el|los|las)\\s+/g," ")}
 function parseMealText(text){
- const parsed=[],unknown=[],parts=text.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
- const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","melones":"Melón","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","fresas":"Fresas","frutilla":"Fresas"};
- const foods=allFoods();
- function lookupFood(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw;const target=normalizeFoodText(mapped);return foods.find(f=>normalizeFoodText(f[0])===target)||foods.find(f=>normalizeFoodText(f[0])===n)||null}
+ const parsed=[],unknown=[],parts=text.split(/[,;\\n]+/).map(x=>x.trim()).filter(Boolean),foods=allFoods();
+ const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","huevos enteros":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","pan de caja":"Pan de caja blanco","pan tostado":"Pan de caja blanco","melon":"Melón","melones":"Melón","jitomate":"Jitomate","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","platano":"Plátano","banano":"Plátano","fresa":"Fresas","frutilla":"Fresas","frijol":"Frijoles cocidos","frijoles":"Frijoles cocidos","tortilla":"Tortilla de maíz","tortillas":"Tortilla de maíz","tortilla maiz":"Tortilla de maíz","tortilla harina":"Tortilla de harina","pechuga":"Pechuga de pollo cocida","pollo":"Pechuga de pollo cocida","yogurt":"Yogur griego natural 0%","yogur":"Yogur griego natural 0%","leche":"Leche descremada","queso panela":"Queso panela"};
+ function lookupFood(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);let exact=foods.find(f=>normalizeFoodText(f[0])===target)||foods.find(f=>normalizeFoodText(f[0])===n);if(exact)return exact;const candidates=foods.map(f=>({f,n:normalizeFoodText(f[0])})).filter(x=>x.n.includes(n)||n.includes(x.n)).sort((x,y)=>Math.abs(x.n.length-n.length)-Math.abs(y.n.length-n.length));return candidates[0]?.f||null}
+ const quantityWords={"un":1,"una":1,"uno":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"media":0.5,"medio":0.5,"mitad":0.5};
  for(const part of parts){
-   const m=part.match(/^(\d+(?:[.,]\d+)?)\s*(ml|mililitros|mililitro|g|gr|gramos|gramo|kg|kilo|piezas|pieza|rebanadas|rebanada|tazas|taza|scoop|lata|cucharada|cucharaditas|cucharadita)?\s*(.*?)$/i);
+   const m=part.match(/^(\\d+(?:[.,]\\d+)?|un|una|uno|dos|tres|cuatro|cinco|media|medio|mitad)\\s*(ml|mililitros|mililitro|g|gr|gramos|gramo|kg|kilo|piezas|pieza|rebanadas|rebanada|tazas|taza|scoop|lata|cucharada|cucharaditas|cucharadita)?\\s*(.*?)$/i);
    if(!m){unknown.push({text:part,reason:"No se detectó cantidad"});continue;}
-   const qty=parseFloat(m[1].replace(",",".")),unit=(m[2]||"").toLowerCase(),foodText=m[3].trim().replace(/^(?:de|del|la|el|los|las)\s+/i,"");
+   const qty=quantityWords[m[1].toLowerCase()]??parseFloat(m[1].replace(",",".")),unit=(m[2]||"").toLowerCase(),foodText=m[3].trim().replace(/^(?:de|del|la|el|los|las)\\s+/i,"");
    if(!foodText){unknown.push({text:part,reason:"Falta alimento"});continue;}
-   const food=lookupFood(foodText);
-   if(!food){unknown.push({text:part,reason:"Alimento fuera del catálogo"});continue;}
+   const food=lookupFood(foodText);if(!food){unknown.push({text:part,reason:"Alimento fuera del catálogo"});continue;}
    let u=/ml|mililitro/i.test(unit)?"ml":/kg|kilo/i.test(unit)?"g":/^(?:g|gr|gramo)/i.test(unit)?"g":/taza/i.test(unit)?"taza":/rebanada/i.test(unit)?"rebanada":/pieza/i.test(unit)?"pieza":/scoop/i.test(unit)?"scoop":/lata/i.test(unit)?"lata":/cucharada/i.test(unit)?"cucharada":/cucharadita/i.test(unit)?"cucharadita":food[5];
-   const normalizedQty=/kg|kilo/i.test(unit)?qty*1000:qty;
-   const est=nutrientEstimate(food[0],normalizedQty,u);
-   if(est)parsed.push({food:food[0],qty:normalizedQty,unit:u,...est});else unknown.push({text:part,reason:"No se pudo calcular la porción"});
+   const normalizedQty=/kg|kilo/i.test(unit)?qty*1000:qty,est=nutrientEstimate(food[0],normalizedQty,u);
+   if(est)parsed.push({food:food[0],qty:normalizedQty,unit:u,...est});else unknown.push({text:part,reason:"No se pudo calcular"});
  }
  return {parsed,unknown};
 }
