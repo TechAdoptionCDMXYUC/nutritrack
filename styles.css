@@ -24,3 +24,15 @@ dialog{background:#fffcf7;color:#3b302b;border-color:#e8dfd3;box-shadow:0 20px 6
 /* Phase 3 · Meal diary cards */
 .meals{gap:9px}.meal-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px;border:1px solid #eee5db;border-radius:17px;background:linear-gradient(140deg,#fffdf9,#fff9f3);border-bottom:1px solid #eee5db}.meal-visual{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#f4e9df;font-size:24px}.meal-item:nth-child(3n) .meal-visual{background:#f1e7f8}.meal-item:nth-child(3n+1) .meal-visual{background:#eaf3e6}.meal-info{min-width:0;display:flex;flex-direction:column;gap:4px}.meal-info strong{font-size:14px;line-height:1.25;overflow-wrap:anywhere}.meal-type{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#8b7668;font-weight:700}.meal-macros{display:flex;gap:7px;flex-wrap:wrap}.meal-macros span{font-size:10px;color:#86796e;background:#f3eee8;padding:3px 6px;border-radius:7px}.meal-macros b{color:#56473c}.meal-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.meal-kcal{font-size:12px;font-weight:800;color:#6e5683;white-space:nowrap}.meal-actions{display:flex;gap:4px}.meal-item .tiny{min-width:30px;padding:6px 7px;border-radius:10px;background:#f2e9df;color:#66564b}.meal-item .tiny.danger{background:#fae9e7;color:#b46c63}
 @media(max-width:430px){.meal-item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px;padding:9px}.meal-visual{width:40px;height:40px;font-size:21px}.meal-macros{gap:4px}.meal-macros span{padding:3px 5px}.meal-kcal{font-size:11px}}
+
+/* Phase 3.1 · Mobile meal-card layout fix */
+.meal-item:before{content:none!important;display:none!important}
+.meals .meal-item{grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;gap:8px 10px;align-items:start;padding:11px}
+.meals .meal-visual{grid-column:1;grid-row:1;width:40px;height:40px;flex:none}
+.meals .meal-info{grid-column:2;grid-row:1;min-width:0;overflow:hidden}
+.meals .meal-info strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
+.meals .meal-side{grid-column:1/-1;grid-row:2;width:100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;border-top:1px solid #eee7de}
+.meals .meal-actions{display:flex!important;flex-direction:row!important;align-items:center;gap:6px}
+.meals .meal-item .tiny{min-width:32px;padding:6px 8px}
+.meals .meal-kcal{white-space:normal;margin-right:auto}
+@media(max-width:430px){.meals .meal-item{padding:10px;gap:8px 9px}.meals .meal-info strong{-webkit-line-clamp:3}.meals .meal-side{padding-top:6px}.meals .meal-actions{gap:5px}}
