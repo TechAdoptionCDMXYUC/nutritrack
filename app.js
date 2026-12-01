@@ -86,8 +86,17 @@ function parseMealText(text){
  function lookup(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);return foods.find(f=>normalizeFoodText(f[0])===target)||null}
  for(const part of parts){
   const m=part.match(new RegExp("^("+qPattern+")\\s*(.*?)$","i"));
-  if(!m){unknown.push({text:part,reason:"No se detectó cantidad"});continue}
-  const qtoken=m[1].toLowerCase();let qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",",".")),rest=m[2].trim(),unit="";
+  let qty,rest,unit="";
+  if(!m){
+   const implicitFood=lookup(part);
+   if(!implicitFood){unknown.push({text:part,reason:"No se detectó cantidad"});continue}
+   // Porción implícita conservadora para ingredientes mencionados sin cantidad.
+   qty=(implicitFood[5]==="g"||implicitFood[5]==="ml")?(implicitFood[0]==="Pechuga de pollo cocida"?150:100):1;
+   rest=part;
+   unit=implicitFood[5];
+  }else{
+   const qtoken=m[1].toLowerCase();qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",","."));rest=m[2].trim();
+  }
   for(const [word,canonical] of units){const re=new RegExp("^"+word+"\\b\\s*","i");if(re.test(rest)){unit=canonical;rest=rest.replace(re,"").trim();break}}
   // Accept quantity/unit after food name: "yogur de 150 g", "pollo 200 gramos".
   if(!unit){for(const [word,canonical] of units){const re=new RegExp("\\s+(?:de\\s+)?("+qPattern+")\\s*"+word+"\\s*$","i"),tr=rest.match(re);if(tr){const t=tr[1].toLowerCase(),n=qtyWords[t]??parseFloat(t.replace(",","."));unit=canonical;qty=n;rest=rest.replace(re,"").trim();break}}}
