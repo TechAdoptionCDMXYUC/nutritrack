@@ -42,3 +42,6 @@ dialog{background:#fffcf7;color:#3b302b;border-color:#e8dfd3;box-shadow:0 20px 6
 
 /* Phase 4.1 · Category fallback icons */
 .meal-visual:not(:has(img)){display:grid;place-items:center;font-size:24px}
+
+/* Real food photos only: no emoji placeholder */
+.meal-visual:not(:has(img)){display:block!important}
