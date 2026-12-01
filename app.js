@@ -53,7 +53,7 @@ const FOODS=[
 ["Lechuga romana",17,1.2,3.3,0.3,"taza",47]
 ];
 const DBKEY="nutritrack_data", CUSTOMKEY="nutritrack_custom_foods", MEASUREKEY="nutritrack_measurements";let measurements=[];try{measurements=JSON.parse(localStorage.getItem(MEASUREKEY)||"[]")}catch{measurements=[]}
-const key=()=>new Date().toISOString().slice(0,10),load=()=>{try{return JSON.parse(localStorage.getItem(DBKEY)||"{}")}catch{return {}}},save=d=>localStorage.setItem(DBKEY,JSON.stringify(d)),el=id=>document.getElementById(id),fmt=n=>Math.round(n||0).toLocaleString("es-MX");
+const localDateKey=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"),key=()=>localDateKey(new Date()),load=()=>{try{return JSON.parse(localStorage.getItem(DBKEY)||"{}")}catch{return {}}},save=d=>localStorage.setItem(DBKEY,JSON.stringify(d)),el=id=>document.getElementById(id),fmt=n=>Math.round(n||0).toLocaleString("es-MX");
 let db=load(),editing=null,parsedMeal=null,customFoods=JSON.parse(localStorage.getItem(CUSTOMKEY)||"[]");
 function day(){db[key()]??={meals:[],water:0,workout:false};return db[key()]}function sum(k){return day().meals.reduce((s,m)=>s+(Number(m[k])||0),0)}function pct(v,t){return Math.min(100,Math.max(0,v/t*100))}function bar(id,v,t){el(id).style.width=pct(v,t)+"%"}function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 const allFoods=()=>FOODS.concat(customFoods.map(x=>[x.name,x.kcal,x.protein,x.carbs,x.fat,x.unit,x.unitGrams||0]));
