@@ -1,6 +1,9 @@
 # NutriTrack — Product Backlog
 
 ## v0.2 — Smart food logging
+- Harden parser: quantity-word support (un/una/dos/tres/media), accents and singular/plural normalization, common Mexican Spanish food aliases, and tolerant catalog matching.
+- Ingredient-level recognition must be complete before saving: unknown ingredients block save, show the exact text, and cannot be silently excluded from totals.
+- Regression test cases for breakfast example and common foods; keep parser tests as release gate.
 - Enter food name and quantity; app estimates kcal, protein, carbs and fat.
 - Units/portions: grams, ml, pieces, slices, scoops, servings where appropriate.
 - Food search/autocomplete; show nutrient estimate before saving.
