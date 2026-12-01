@@ -101,6 +101,7 @@ function parseMealText(text){
   // Accept quantity/unit after food name: "yogur de 150 g", "pollo 200 gramos".
   if(!unit){for(const [word,canonical] of units){const re=new RegExp("\\s+(?:de\\s+)?("+qPattern+")\\s*"+word+"\\s*$","i"),tr=rest.match(re);if(tr){const t=tr[1].toLowerCase(),n=qtyWords[t]??parseFloat(t.replace(",","."));unit=canonical;qty=n;rest=rest.replace(re,"").trim();break}}}
   rest=rest.replace(/^(?:de|del)\s+/i,"").trim();
+  rest=rest.replace(prep,"").replace(/\s+/g," ").trim();
   const food=lookup(rest);
   if(!food){unknown.push({text:part,reason:"Alimento fuera del catálogo"});continue}
   if(!unit)unit=food[5];
