@@ -74,7 +74,7 @@ function parseMealText(text){
  for(const part of parts){
   const m=part.match(new RegExp("^("+qPattern+")\\s*(.*?)$","i"));
   if(!m){unknown.push({text:part,reason:"No se detectó cantidad"});continue}
-  const qtoken=m[1].toLowerCase(),qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",","."));let rest=m[2].trim(),unit="";
+  const qtoken=m[1].toLowerCase();let qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",","."));let rest=m[2].trim(),unit="";
   for(const [word,canonical] of units){const re=new RegExp("^"+word+"\\b\\s*","i");if(re.test(rest)){unit=canonical;rest=rest.replace(re,"").trim();break}}
   // También acepta unidades después del nombre: "yogurt griego de 150 g".
   if(!unit){
