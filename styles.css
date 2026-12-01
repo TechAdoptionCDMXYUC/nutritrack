@@ -65,3 +65,6 @@ dialog{background:#fffcf7;color:#3b302b;border-color:#e8dfd3;box-shadow:0 20px 6
 
 /* Dashboard period selector · 7/30/90 */
 .dashboard-period{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.period-btn{padding:11px 6px;font-size:13px}.week-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.week-stat{min-height:74px}@media(min-width:600px){.week-totals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Dashboard insights comparison panel */
+.dashboard-insights-card{background:linear-gradient(145deg,#fffdf9,#f8f1fb)}.dashboard-insights{display:grid;gap:8px}.dashboard-insights p{margin:0;padding:10px 12px;border-radius:12px;background:#f3ede5;color:#68584b;font-size:12px;line-height:1.5}.dashboard-completeness{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dashboard-completeness span{font-size:10px;background:#e7f3ef;color:#5b8077;border-radius:20px;padding:6px 8px}
