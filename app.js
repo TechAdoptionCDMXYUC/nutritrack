@@ -46,6 +46,10 @@ const FOODS=[
 ["Pepino sin cáscara",15,0.7,3.6,0.1,"taza",104],
 ["Tomate cherry",18,0.9,3.9,0.2,"taza",149],
 ["Perejil",36,3,6.3,0.8,"taza",60],
+["Salsa roja",35,1,7,0.2,"cucharada",15],
+["Salsa verde",25,0.8,5,0.2,"cucharada",15],
+["Chile jalapeño",29,0.9,6.5,0.4,"pieza",14],
+["Chile poblano",25,1,5.5,0.2,"pieza",120],
 ["Lechuga romana",17,1.2,3.3,0.3,"taza",47]
 ];
 const DBKEY="nutritrack_data", CUSTOMKEY="nutritrack_custom_foods";
@@ -63,12 +67,17 @@ let dates=[];for(let i=6;i>=0;i--){let dt=new Date();dt.setDate(dt.getDate()-i);
 function normalizeFoodText(value){return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^(?:de|del|la|el|los|las)\s+/,"").replace(/\s+(?:de|del|la|el|los|las)\s+/g," ")}
 function parseMealText(text){
  const parsed=[],unknown=[],foods=allFoods();
- const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","huevo entero":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","pan de caja blanco":"Pan de caja blanco","melon":"Melón","platano":"Plátano","banana":"Plátano","banano":"Plátano","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","fresa":"Fresas","fresas":"Fresas","frutilla":"Fresas","frijol":"Frijoles cocidos","frijoles":"Frijoles cocidos","tortilla maiz":"Tortilla de maíz","tortillas maiz":"Tortilla de maíz","tortilla":"Tortilla de maíz","tortillas":"Tortilla de maíz","pechuga pollo":"Pechuga de pollo cocida","pollo":"Pechuga de pollo cocida","pechuga":"Pechuga de pollo cocida","yogurt":"Yogur griego natural 0%","yogur":"Yogur griego natural 0%","yogurt griego":"Yogur griego natural 0%","yogur griego":"Yogur griego natural 0%","leche":"Leche descremada","aceite":"Aceite Nutrioli","aceite nutrioli":"Aceite Nutrioli","nutrioli":"Aceite Nutrioli","aceite normal":"Aceite Nutrioli","aceite vegetal":"Aceite Nutrioli","aceite oliva":"Aceite Nutrioli","queso":"Queso panela","queso panela":"Queso panela","crema":"Crema"};
+ const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","huevo entero":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","pan de caja blanco":"Pan de caja blanco","melon":"Melón","platano":"Plátano","banana":"Plátano","banano":"Plátano","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","fresa":"Fresas","fresas":"Fresas","frutilla":"Fresas","frijol":"Frijoles cocidos","frijoles":"Frijoles cocidos","tortilla maiz":"Tortilla de maíz","tortillas maiz":"Tortilla de maíz","tortilla":"Tortilla de maíz","tortillas":"Tortilla de maíz","pechuga pollo":"Pechuga de pollo cocida","pollo":"Pechuga de pollo cocida","pechuga":"Pechuga de pollo cocida","yogurt":"Yogur griego natural 0%","yogur":"Yogur griego natural 0%","yogurt griego":"Yogur griego natural 0%","yogur griego":"Yogur griego natural 0%","leche":"Leche descremada","aceite":"Aceite Nutrioli","aceite nutrioli":"Aceite Nutrioli","nutrioli":"Aceite Nutrioli","aceite normal":"Aceite Nutrioli","aceite vegetal":"Aceite Nutrioli","aceite oliva":"Aceite Nutrioli","queso":"Queso panela","queso panela":"Queso panela","crema":"Crema","salsa":"Salsa roja","salsa roja":"Salsa roja","salsa verde":"Salsa verde","jalapeno":"Chile jalapeño","chile jalapeno":"Chile jalapeño","chile":"Chile jalapeño","poblano":"Chile poblano","chile poblano":"Chile poblano","cebolla":"Cebolla","cebollas":"Cebolla","verduras":"Brócoli","vegetales":"Brócoli"};
  const qtyWords={"una":1,"uno":1,"un":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"medio":0.5,"media":0.5,"mitad":0.5};
  const qPattern="(?:\\d+(?:[.,]\\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)";
  const units=[["mililitros","ml"],["mililitro","ml"],["ml","ml"],["gramos","g"],["gramo","g"],["gr","g"],["g","g"],["kilogramos","kg"],["kilogramo","kg"],["kilos","kg"],["kilo","kg"],["rebanadas","rebanada"],["rebanada","rebanada"],["piezas","pieza"],["pieza","pieza"],["tazas","taza"],["taza","taza"],["scoops","scoop"],["scoop","scoop"],["latas","lata"],["lata","lata"],["cucharadas","cucharada"],["cucharada","cucharada"],["cucharaditas","cucharadita"],["cucharadita","cucharadita"]];
  const prep=/\b(revueltos?|revueltas?|fritos?|fritas?|hervidos?|hervidas?|asados?|asadas?|a la plancha|al horno|horneados?|horneadas?|cocidos?|cocidas?|salteados?|salteadas?)\b/gi;
- let cleaned=text.replace(prep," ").replace(/\bcon\s+aceite(?:\s+de\s+oliva)?\b/gi,", 1 cucharadita aceite");
+ let cleaned=text;
+ // Ingredientes implícitos conservadores: se agregan porciones estándar y se muestran en preview.
+ cleaned=cleaned.replace(/\\b(a la mexicana|estilo mexicano)\\b/gi,", 1 cucharada cebolla, 1 cucharada jitomate, 1 pieza chile jalapeño");
+ cleaned=cleaned.replace(/\\bcon (?:salsa|salsita)\\b/gi,", 2 cucharadas salsa roja");
+ cleaned=cleaned.replace(/\\bcon verduras\\b/gi,", 1 taza brócoli");
+ cleaned=cleaned.replace(/\\bcon\\s+aceite(?:\\s+de\\s+oliva)?\\b/gi,", 1 cucharadita aceite");
  // Extras with implied portions: queso=30 g panela; crema=1 tbsp; aceite=1 tsp.
  cleaned=cleaned.replace(/\bcon\s+(?:queso(?:\s+panela)?|crema)\b/gi,match=>match.toLowerCase().includes("crema")?", 1 cucharada crema":", 30 g queso panela");
  // Split only when next ingredient begins with an explicit quantity, preserving compound food names.
