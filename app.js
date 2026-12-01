@@ -74,7 +74,7 @@ function parseMealText(text){
  const prep=/\b(revueltos?|revueltas?|fritos?|fritas?|hervidos?|hervidas?|asados?|asadas?|a la plancha|al horno|horneados?|horneadas?|cocidos?|cocidas?|salteados?|salteadas?)\b/gi;
  let cleaned=text;
  // Ingredientes implícitos conservadores: se agregan porciones estándar y se muestran en preview.
- cleaned=cleaned.replace(/\b(a la mexicana|estilo mexicano)\b/gi,", 0.25 pieza cebolla, 1 pieza jitomate, 1 pieza chile jalapeño");
+ cleaned=cleaned.replace(/\b(a la mexicana|estilo mexicano)\b/gi,", 0.25 pieza cebolla, 0.5 pieza jitomate, 0.5 pieza chile jalapeño");
  cleaned=cleaned.replace(/\bcon (?:salsa|salsita)\b/gi,", 2 cucharadas salsa roja");
  cleaned=cleaned.replace(/\bcon verduras\b/gi,", 1 taza brócoli");
  cleaned=cleaned.replace(/\bcon\s+aceite(?:\s+de\s+oliva)?\b/gi,", 1 cucharadita aceite");
