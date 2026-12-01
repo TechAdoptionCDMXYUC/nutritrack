@@ -36,3 +36,6 @@ dialog{background:#fffcf7;color:#3b302b;border-color:#e8dfd3;box-shadow:0 20px 6
 .meals .meal-item .tiny{min-width:32px;padding:6px 8px}
 .meals .meal-kcal{white-space:normal;margin-right:auto}
 @media(max-width:430px){.meals .meal-item{padding:10px;gap:8px 9px}.meals .meal-info strong{-webkit-line-clamp:3}.meals .meal-side{padding-top:6px}.meals .meal-actions{gap:5px}}
+
+/* Phase 4 · Food photo thumbnails */
+.meal-visual{overflow:hidden;background:#eee9e0!important;position:relative}.meal-visual img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}.meal-visual:has(img){padding:0}
