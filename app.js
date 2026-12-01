@@ -74,10 +74,10 @@ function parseMealText(text){
  const prep=/\b(revueltos?|revueltas?|fritos?|fritas?|hervidos?|hervidas?|asados?|asadas?|a la plancha|al horno|horneados?|horneadas?|cocidos?|cocidas?|salteados?|salteadas?)\b/gi;
  let cleaned=text;
  // Ingredientes implícitos conservadores: se agregan porciones estándar y se muestran en preview.
- cleaned=cleaned.replace(/\\b(a la mexicana|estilo mexicano)\\b/gi,", 1 cucharada cebolla, 1 cucharada jitomate, 1 pieza chile jalapeño");
- cleaned=cleaned.replace(/\\bcon (?:salsa|salsita)\\b/gi,", 2 cucharadas salsa roja");
- cleaned=cleaned.replace(/\\bcon verduras\\b/gi,", 1 taza brócoli");
- cleaned=cleaned.replace(/\\bcon\\s+aceite(?:\\s+de\\s+oliva)?\\b/gi,", 1 cucharadita aceite");
+ cleaned=cleaned.replace(/\b(a la mexicana|estilo mexicano)\\b/gi,", 1 cucharada cebolla, 1 cucharada jitomate, 1 pieza chile jalapeño");
+ cleaned=cleaned.replace(/\bcon (?:salsa|salsita)\\b/gi,", 2 cucharadas salsa roja");
+ cleaned=cleaned.replace(/\bcon verduras\\b/gi,", 1 taza brócoli");
+ cleaned=cleaned.replace(/\bcon\\s+aceite(?:\\s+de\\s+oliva)?\\b/gi,", 1 cucharadita aceite");
  // Extras with implied portions: queso=30 g panela; crema=1 tbsp; aceite=1 tsp.
  cleaned=cleaned.replace(/\bcon\s+(?:queso(?:\s+panela)?|crema)\b/gi,match=>match.toLowerCase().includes("crema")?", 1 cucharada crema":", 30 g queso panela");
  // Split only when next ingredient begins with an explicit quantity, preserving compound food names.
