@@ -62,32 +62,33 @@ el("mealList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEdit
 let dates=[];for(let i=6;i>=0;i--){let dt=new Date();dt.setDate(dt.getDate()-i);dates.push(dt.toISOString().slice(0,10))}el("weekly").innerHTML=dates.map(date=>{let rec=db[date];return '<div class="week-row"><span>'+new Date(date+"T12:00:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric"})+'</span><span>'+ (rec?rec.meals.reduce((a,m)=>a+(+m.kcal||0),0)+" kcal · "+rec.meals.reduce((a,m)=>a+(+m.protein||0),0)+"g prot":"Sin registro")+'</span></div>'}).join("")}
 function normalizeFoodText(value){return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^(?:de|del|la|el|los|las)\s+/,"").replace(/\s+(?:de|del|la|el|los|las)\s+/g," ")}
 function parseMealText(text){
- const parsed=[],unknown=[];
- const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","pan de caja blanco":"Pan de caja blanco","melon":"Melón","melones":"Melón","platano":"Plátano","banana":"Plátano","banano":"Plátano","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","fresa":"Fresas","fresas":"Fresas","frutilla":"Fresas","frijol":"Frijoles cocidos","frijoles":"Frijoles cocidos","tortilla maiz":"Tortilla de maíz","tortillas maiz":"Tortilla de maíz","tortilla":"Tortilla de maíz","tortillas":"Tortilla de maíz","pechuga pollo":"Pechuga de pollo cocida","pollo":"Pechuga de pollo cocida","pechuga":"Pechuga de pollo cocida","yogurt":"Yogur griego natural 0%","yogur":"Yogur griego natural 0%","yogurt griego":"Yogur griego natural 0%","yogur griego":"Yogur griego natural 0%","leche":"Leche descremada","aceite":"Aceite de oliva","aceite oliva":"Aceite de oliva"};
- const foods=allFoods();
- const qtyWords={"un":1,"una":1,"uno":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"medio":0.5,"media":0.5,"mitad":0.5};
- const units=[["mililitros","ml"],["mililitro","ml"],["ml","ml"],["gramos","g"],["gramo","g"],["gr","g"],["g","g"],["kilogramos","kg"],["kilogramo","kg"],["kilos","kg"],["kilo","kg"],["rebanadas","rebanada"],["rebanada","rebanada"],["piezas","pieza"],["pieza","pieza"],["tazas","taza"],["taza","taza"],["scoops","scoop"],["scoop","scoop"],["latas","lata"],["lata","lata"],["cucharadas","cucharada"],["cucharada","cucharada"],["cucharaditas","cucharadita"],["cucharadita","cucharadita"]];
+ const parsed=[],unknown=[],foods=allFoods();
+ const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","huevo entero":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","pan de caja blanco":"Pan de caja blanco","melon":"Melón","platano":"Plátano","banana":"Plátano","banano":"Plátano","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","fresa":"Fresas","fresas":"Fresas","frutilla":"Fresas","frijol":"Frijoles cocidos","frijoles":"Frijoles cocidos","tortilla maiz":"Tortilla de maíz","tortillas maiz":"Tortilla de maíz","tortilla":"Tortilla de maíz","tortillas":"Tortilla de maíz","pechuga pollo":"Pechuga de pollo cocida","pollo":"Pechuga de pollo cocida","pechuga":"Pechuga de pollo cocida","yogurt":"Yogur griego natural 0%","yogur":"Yogur griego natural 0%","yogurt griego":"Yogur griego natural 0%","yogur griego":"Yogur griego natural 0%","leche":"Leche descremada","aceite":"Aceite de oliva","aceite oliva":"Aceite de oliva","queso":"Queso panela","queso panela":"Queso panela","crema":"Crema"};
+ const qtyWords={"una":1,"uno":1,"un":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"medio":0.5,"media":0.5,"mitad":0.5};
  const qPattern="(?:\\d+(?:[.,]\\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)";
- let cleaned=text.replace(/\b(revueltos|revuelto|revueltas|revuelta|fritos|frito|fritas|frita|hervidos|hervido|hervidas|hervida)\b/gi,"").replace(/\bcon\s+aceite\b/gi,", 1 cucharadita aceite");
+ const units=[["mililitros","ml"],["mililitro","ml"],["ml","ml"],["gramos","g"],["gramo","g"],["gr","g"],["g","g"],["kilogramos","kg"],["kilogramo","kg"],["kilos","kg"],["kilo","kg"],["rebanadas","rebanada"],["rebanada","rebanada"],["piezas","pieza"],["pieza","pieza"],["tazas","taza"],["taza","taza"],["scoops","scoop"],["scoop","scoop"],["latas","lata"],["lata","lata"],["cucharadas","cucharada"],["cucharada","cucharada"],["cucharaditas","cucharadita"],["cucharadita","cucharadita"]];
+ const prep=/\b(revueltos?|revueltas?|fritos?|fritas?|hervidos?|hervidas?|asados?|asadas?|a la plancha|al horno|horneados?|horneadas?|cocidos?|cocidas?|salteados?|salteadas?)\b/gi;
+ let cleaned=text.replace(prep," ").replace(/\bcon\s+aceite(?:\s+de\s+oliva)?\b/gi,", 1 cucharadita aceite");
+ // Extras with implied portions: queso=30 g panela; crema=1 tbsp; aceite=1 tsp.
+ cleaned=cleaned.replace(/\bcon\s+(?:queso(?:\s+panela)?|crema)\b/gi,match=>match.toLowerCase().includes("crema")?", 1 cucharada crema":", 30 g queso panela");
+ // Split only when next ingredient begins with an explicit quantity, preserving compound food names.
  let parts=cleaned.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
  parts=parts.flatMap(s=>s.split(new RegExp("\\s+(?:y|con)\\s+(?="+qPattern+"\\b)","i")).map(x=>x.trim()).filter(Boolean));
  function lookup(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);return foods.find(f=>normalizeFoodText(f[0])===target)||null}
  for(const part of parts){
   const m=part.match(new RegExp("^("+qPattern+")\\s*(.*?)$","i"));
   if(!m){unknown.push({text:part,reason:"No se detectó cantidad"});continue}
-  const qtoken=m[1].toLowerCase();let qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",","."));let rest=m[2].trim(),unit="";
+  const qtoken=m[1].toLowerCase();let qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",",".")),rest=m[2].trim(),unit="";
   for(const [word,canonical] of units){const re=new RegExp("^"+word+"\\b\\s*","i");if(re.test(rest)){unit=canonical;rest=rest.replace(re,"").trim();break}}
-  // También acepta unidades después del nombre: "yogurt griego de 150 g".
-  if(!unit){
-   for(const [word,canonical] of units){const re=new RegExp("\\s+(?:de\\s+)?("+qPattern+")\\s*"+word+"\\s*$","i");const trailing=rest.match(re);if(trailing){const tq=trailing[1].toLowerCase();const tnum=qtyWords[tq]??parseFloat(tq.replace(",","."));unit=canonical;rest=rest.replace(re,"").trim();if(canonical==="kg"){qty*=1000}else if(canonical==="g"||canonical==="ml"){qty=tnum;}else{qty=tnum;}break}}
-  }
-  rest=rest.replace(/^(?:de|del)\\s+/i,"").trim();
+  // Accept quantity/unit after food name: "yogur de 150 g", "pollo 200 gramos".
+  if(!unit){for(const [word,canonical] of units){const re=new RegExp("\\s+(?:de\\s+)?("+qPattern+")\\s*"+word+"\\s*$","i"),tr=rest.match(re);if(tr){const t=tr[1].toLowerCase(),n=qtyWords[t]??parseFloat(t.replace(",","."));unit=canonical;qty=n;rest=rest.replace(re,"").trim();break}}}
+  rest=rest.replace(/^(?:de|del)\s+/i,"").trim();
   const food=lookup(rest);
   if(!food){unknown.push({text:part,reason:"Alimento fuera del catálogo"});continue}
   if(!unit)unit=food[5];
-  const gramsQty=unit==="kg"?qty*1000:qty,finalUnit=unit==="kg"?"g":unit;
-  const est=nutrientEstimate(food[0],gramsQty,finalUnit);
-  if(est)parsed.push({food:food[0],qty:gramsQty,unit:finalUnit,...est});else unknown.push({text:part,reason:"No se pudo calcular la porción"});
+  const finalUnit=unit==="kg"?"g":unit,finalQty=unit==="kg"?qty*1000:qty;
+  const est=nutrientEstimate(food[0],finalQty,finalUnit);
+  if(est)parsed.push({food:food[0],qty:finalQty,unit:finalUnit,...est});else unknown.push({text:part,reason:"No se pudo calcular la porción"});
  }
  return {parsed,unknown};
 }
