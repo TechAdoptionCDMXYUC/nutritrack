@@ -1,28 +1,15 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102b23"><meta name="description" content="Seguimiento personal de nutrición, hidratación y entrenamiento.">
-<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
-<title>NutriTrack</title>
-</head>
-<body>
-<header class="top"><div class="brand"><span class="logo">N</span><div><h1>NutriTrack</h1><p id="dateLabel">Hoy</p></div></div><span class="privacy">● Datos en este dispositivo</span></header>
-<main>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b23"><meta name="description" content="Seguimiento personal de nutrición, hidratación y entrenamiento."><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"><title>NutriTrack</title></head><body>
+<header class="top"><div class="brand"><img class="brand-icon" src="./icon.svg" alt="NutriTrack logo"><div><h1>NutriTrack</h1><p id="dateLabel">Hoy</p></div></div><span class="privacy">● Datos en este dispositivo</span></header><main>
 <section class="card hero"><div class="eyebrow">ENERGÍA · HOY</div><div class="calrow"><div><strong id="kcal">0</strong><span> / 2,200 kcal</span></div><span class="pill" id="kcalPercent">0%</span></div><div class="progress"><span id="kcalBar"></span></div><div class="remaining"><span>Restantes</span><strong id="remainingKcal">2,200 kcal</strong></div></section>
-<section class="card"><div class="section-head"><h2>Macros</h2><span class="muted">Objetivo diario</span></div>
-<div class="macro"><div class="macro-head"><span>Proteína</span><b id="protein">0 / 165 g</b></div><div class="progress p"><span id="proteinBar"></span></div></div>
-<div class="macro"><div class="macro-head"><span>Carbohidratos</span><b id="carbs">0 / 202 g</b></div><div class="progress c"><span id="carbsBar"></span></div></div>
-<div class="macro"><div class="macro-head"><span>Grasas</span><b id="fat">0 / 73 g</b></div><div class="progress f"><span id="fatBar"></span></div></div></section>
+<section class="card"><div class="section-head"><h2>Macros</h2><span class="muted">Objetivo diario</span></div><div class="macro"><div class="macro-head"><span>Proteína</span><b id="protein">0 / 165 g</b></div><div class="progress p"><span id="proteinBar"></span></div></div><div class="macro"><div class="macro-head"><span>Carbohidratos</span><b id="carbs">0 / 202 g</b></div><div class="progress c"><span id="carbsBar"></span></div></div><div class="macro"><div class="macro-head"><span>Grasas</span><b id="fat">0 / 73 g</b></div><div class="progress f"><span id="fatBar"></span></div></div></section>
 <section class="grid2"><section class="card"><div class="section-head"><h2>💧 Hidratación</h2></div><strong id="waterLabel" class="water">0.00 / 2.5 L</strong><div class="progress"><span id="waterBar"></span></div><button id="addWater" class="secondary">＋ 250 ml</button></section><section class="card"><div class="section-head"><h2>🏋️ Entrenamiento</h2></div><p id="workoutStatus" class="status">Sin registrar</p><button id="toggleWorkout" class="secondary">Registrar entrenamiento</button></section></section>
 <section class="card scorecard"><div class="section-head"><h2>Score del día</h2><span class="muted">0–10</span></div><div class="scoreline"><strong id="score">0.0</strong><div><b id="scoreTitle">Tu día apenas comienza</b><p id="scoreAdvice">Registra tus comidas, agua y actividad para calcular tu puntuación.</p></div></div></section>
 <section class="card"><div class="section-head"><h2>Registro de comidas</h2><button id="openMeal" class="add">＋ Agregar</button></div><div id="mealList" class="meals"><div class="empty-state">Registra tu primera comida para comenzar.</div></div></section>
-<section class="card"><div class="section-head"><h2>Resumen semanal</h2><span class="muted">Últimos 7 días</span></div><div id="weekly" class="weekly"></div></section>
-<p class="footnote">NutriTrack estima y organiza tus registros. No sustituye las indicaciones de tu nutrióloga.</p>
-</main>
-<dialog id="mealDialog"><form id="mealForm"><div class="dialog-head"><h2>Agregar alimento</h2><button type="button" id="closeDialog" class="close">×</button></div>
+<section class="card"><div class="section-head"><h2>Resumen semanal</h2><span class="muted">Últimos 7 días</span></div><div id="weekly" class="weekly"></div></section><p class="footnote">NutriTrack estima y organiza tus registros. No sustituye las indicaciones de tu nutrióloga.</p></main>
+<dialog id="mealDialog"><form id="mealForm"><div class="dialog-head"><h2 id="dialogTitle">Agregar alimentos</h2><button type="button" id="closeDialog" class="close">×</button></div>
 <label>Tiempo de comida<select id="mealType"><option>Desayuno</option><option>Colación</option><option>Comida</option><option>Pre-gym</option><option>Cena</option><option>Otro</option></select></label>
-<label>Alimento / platillo<input id="foodName" placeholder="Ej. Pechuga de pollo 150 g" required></label>
-<div class="formgrid"><label>Kcal<input id="foodKcal" type="number" min="0" placeholder="0" required></label><label>Proteína (g)<input id="foodProtein" type="number" min="0" step=".1" placeholder="0"></label><label>Carbohidratos (g)<input id="foodCarbs" type="number" min="0" step=".1" placeholder="0"></label><label>Grasas (g)<input id="foodFat" type="number" min="0" step=".1" placeholder="0"></label></div><button class="primary submit" type="submit">Guardar alimento</button></form></dialog>
-<script src="./app.js"></script>
-</body></html>
+<label>Busca alimento<input id="foodName" list="foodOptions" placeholder="Ej. Pechuga de pollo, huevo, pan..." autocomplete="off" required><datalist id="foodOptions"></datalist></label>
+<div class="formgrid"><label>Cantidad<input id="quantity" type="number" min=".1" step=".1" value="1" required></label><label>Unidad<select id="unit"><option value="g">Gramos (g)</option><option value="ml">Mililitros (ml)</option><option value="pieza">Pieza</option><option value="rebanada">Rebanada</option><option value="taza">Taza</option><option value="scoop">Scoop</option><option value="lata">Lata</option><option value="cucharadita">Cucharadita</option></select></label></div>
+<div id="previewBox" class="preview-box" hidden><span class="preview-title">Estimación nutricional</span><strong id="previewNutrients"></strong></div><p class="manual-note">Si no aparece en el catálogo, puedes capturar los valores manualmente.</p>
+<div class="formgrid"><label>Kcal<input id="foodKcal" type="number" min="0" step=".1" placeholder="0" required></label><label>Proteína (g)<input id="foodProtein" type="number" min="0" step=".1" placeholder="0"></label><label>Carbohidratos (g)<input id="foodCarbs" type="number" min="0" step=".1" placeholder="0"></label><label>Grasas (g)<input id="foodFat" type="number" min="0" step=".1" placeholder="0"></label></div>
+<button type="button" id="addCustomFood" class="secondary custom-save">☆ Guardar alimento en mi catálogo</button><button class="primary submit" id="saveFood" type="submit">Guardar alimento</button></form></dialog><script src="./app.js"></script></body></html>
