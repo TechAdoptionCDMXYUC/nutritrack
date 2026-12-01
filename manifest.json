@@ -1,0 +1,12 @@
+{
+  "name":"NutriTrack",
+  "short_name":"NutriTrack",
+  "description":"Seguimiento personal de nutrición, hidratación y entrenamiento.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#091710",
+  "theme_color":"#102b23",
+  "orientation":"portrait",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
