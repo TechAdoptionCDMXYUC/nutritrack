@@ -67,15 +67,20 @@ function parseMealText(text){
  const foods=allFoods();
  const qtyWords={"un":1,"una":1,"uno":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"medio":0.5,"media":0.5,"mitad":0.5};
  const units=[["mililitros","ml"],["mililitro","ml"],["ml","ml"],["gramos","g"],["gramo","g"],["gr","g"],["g","g"],["kilogramos","kg"],["kilogramo","kg"],["kilos","kg"],["kilo","kg"],["rebanadas","rebanada"],["rebanada","rebanada"],["piezas","pieza"],["pieza","pieza"],["tazas","taza"],["taza","taza"],["scoops","scoop"],["scoop","scoop"],["latas","lata"],["lata","lata"],["cucharadas","cucharada"],["cucharada","cucharada"],["cucharaditas","cucharadita"],["cucharadita","cucharadita"]];
- let parts=text.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
- parts=parts.flatMap(s=>s.split(/\s+y\s+(?=(?:\d+(?:[.,]\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)\b)/i).map(x=>x.trim()).filter(Boolean));
+ const qPattern="(?:\\d+(?:[.,]\\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)";
+ let parts=text.split(/[,;\\n]+/).map(s=>s.trim()).filter(Boolean);
+ parts=parts.flatMap(s=>s.split(new RegExp("\\s+(?:y|con)\\s+(?="+qPattern+"\\b)","i")).map(x=>x.trim()).filter(Boolean));
  function lookup(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);return foods.find(f=>normalizeFoodText(f[0])===target)||null}
  for(const part of parts){
-  const m=part.match(/^(\d+(?:[.,]\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)\s*(.*?)$/i);
+  const m=part.match(new RegExp("^("+qPattern+")\\s*(.*?)$","i"));
   if(!m){unknown.push({text:part,reason:"No se detectó cantidad"});continue}
   const qtoken=m[1].toLowerCase(),qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",","."));let rest=m[2].trim(),unit="";
   for(const [word,canonical] of units){const re=new RegExp("^"+word+"\\b\\s*","i");if(re.test(rest)){unit=canonical;rest=rest.replace(re,"").trim();break}}
-  rest=rest.replace(/^(?:de|del)\s+/i,"").trim();
+  // También acepta unidades después del nombre: "yogurt griego de 150 g".
+  if(!unit){
+   for(const [word,canonical] of units){const re=new RegExp("\\s+(?:de\\s+)?("+qPattern+")\\s*"+word+"\\s*$","i");const trailing=rest.match(re);if(trailing){const tq=trailing[1].toLowerCase();const tnum=qtyWords[tq]??parseFloat(tq.replace(",","."));unit=canonical;rest=rest.replace(re,"").trim();if(canonical==="kg"){qty*=1000}else if(canonical==="g"||canonical==="ml"){qty=tnum;}else{qty=tnum;}break}}
+  }
+  rest=rest.replace(/^(?:de|del)\\s+/i,"").trim();
   const food=lookup(rest);
   if(!food){unknown.push({text:part,reason:"Alimento fuera del catálogo"});continue}
   if(!unit)unit=food[5];
