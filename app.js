@@ -220,7 +220,7 @@ function parseMealText(text){
  const parsed=[],unknown=[],foods=allFoods();
  const aliases={"huevo":"Huevo entero","huevos":"Huevo entero","huevo entero":"Huevo entero","claras":"Claras de huevo","clara":"Claras de huevo","clara huevo":"Claras de huevo","claras huevo":"Claras de huevo","pan":"Pan de caja blanco","pan caja":"Pan de caja blanco","pan blanco":"Pan de caja blanco","pan de caja blanco":"Pan de caja blanco","melon":"Melón","platano":"Plátano","banana":"Plátano","banano":"Plátano","jitomates":"Jitomate","tomate":"Jitomate","tomates":"Jitomate","fresa":"Fresas","fresas":"Fresas","frutilla":"Fresas","frijol":"Frijoles cocidos","frijoles":"Frijoles cocidos","tortilla maiz":"Tortilla de maíz","tortillas maiz":"Tortilla de maíz","tortilla":"Tortilla de maíz","tortillas":"Tortilla de maíz","pechuga pollo":"Pechuga de pollo cocida","pollo":"Pechuga de pollo cocida","pechuga":"Pechuga de pollo cocida","yogurt":"Yogur griego natural 0%","yogur":"Yogur griego natural 0%","yogurt griego":"Yogur griego natural 0%","yogur griego":"Yogur griego natural 0%","leche":"Leche descremada","aceite":"Aceite Nutrioli","aceite nutrioli":"Aceite Nutrioli","nutrioli":"Aceite Nutrioli","aceite normal":"Aceite Nutrioli","aceite vegetal":"Aceite Nutrioli","queso":"Queso panela","queso panela":"Queso panela","crema":"Crema","salsa":"Salsa roja","salsa roja":"Salsa roja","salsa verde":"Salsa verde","jalapeno":"Chile jalapeño","chile jalapeno":"Chile jalapeño","chile":"Chile jalapeño","poblano":"Chile poblano","chile poblano":"Chile poblano","cebolla":"Cebolla","cebollas":"Cebolla","verduras":"Verduras mixtas cocidas","vegetales":"Verduras mixtas cocidas","verduras mixtas":"Verduras mixtas cocidas","mix de verduras":"Verduras mixtas cocidas"};
  const qtyWords={"una":1,"uno":1,"un":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"medio":0.5,"media":0.5,"mitad":0.5};
- const qPattern="(?:\\d+(?:[.,]\\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)";
+ const qPattern="(?:\\d+\\s*\\/\\s*\\d+|\\d+(?:[.,]\\d+)?|una|uno|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|medio|media|mitad)";
  const units=[["mililitros","ml"],["mililitro","ml"],["ml","ml"],["gramos","g"],["gramo","g"],["gr","g"],["g","g"],["kilogramos","kg"],["kilogramo","kg"],["kilos","kg"],["kilo","kg"],["rebanadas","rebanada"],["rebanada","rebanada"],["piezas","pieza"],["pieza","pieza"],["tazas","taza"],["taza","taza"],["scoops","scoop"],["scoop","scoop"],["latas","lata"],["lata","lata"],["cucharadas","cucharada"],["cucharada","cucharada"],["cucharaditas","cucharadita"],["cucharadita","cucharadita"]];
  const prep=/\b(revueltos?|revueltas?|fritos?|fritas?|hervidos?|hervidas?|asados?|asadas?|a la plancha|al horno|horneados?|horneadas?|cocidos?|cocidas?|salteados?|salteadas?)\b/gi;
  let cleaned=text;
@@ -246,7 +246,7 @@ function parseMealText(text){
    rest=part;
    unit=implicitFood[5];
   }else{
-   const qtoken=m[1].toLowerCase();qty=qtyWords[qtoken]??parseFloat(qtoken.replace(",","."));rest=m[2].trim();
+   const qtoken=m[1].toLowerCase();qty=qtyWords[qtoken]??(qtoken.includes("/")?(()=>{const a=qtoken.split("/").map(Number);return a[0]/a[1]})():parseFloat(qtoken.replace(",",".")));rest=m[2].trim();
   }
   for(const [word,canonical] of units){const re=new RegExp("^"+word+"\\b\\s*","i");if(re.test(rest)){unit=canonical;rest=rest.replace(re,"").trim();break}}
   // Accept quantity/unit after food name: "yogur de 150 g", "pollo 200 gramos".
