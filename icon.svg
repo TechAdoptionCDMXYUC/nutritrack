@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="apple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7ef55"/><stop offset="1" stop-color="#37d87b"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#092017"/><path d="M256 133c-7-54 20-87 70-103 4 47-18 87-70 103Z" fill="#a7ef55"/><path d="M260 140c-43-34-100-27-137 7-49 46-60 127-31 201 25 63 72 101 134 98 35-2 60-23 81-51 23 30 63 46 100 35 60-18 97-83 92-151-6-77-55-132-120-138-43-5-78 17-102 47-14-19-33-34-54-42Z" fill="url(#apple)"/><path d="M204 103c-25-37-62-48-102-35 19 40 52 57 102 35Z" fill="#d4f88c"/><path d="M256 177v148" stroke="#17472d" stroke-width="18" stroke-linecap="round"/><rect x="170" y="255" width="42" height="70" rx="12" fill="#17472d"/><rect x="235" y="220" width="42" height="105" rx="12" fill="#17472d"/><rect x="300" y="183" width="42" height="142" rx="12" fill="#17472d"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#fffaf4"/>
+<defs>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a1e8"/><stop offset="1" stop-color="#7652a4"/></linearGradient>
+ <linearGradient id="aqua" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6bd4d2"/><stop offset="1" stop-color="#159eaa"/></linearGradient>
+ <linearGradient id="peach" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc18d"/><stop offset="1" stop-color="#f28a42"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="25">
+ <path d="M255 111 C220 73 165 86 153 129 C109 125 81 165 94 205 C56 235 67 291 105 310 C92 353 123 390 164 386 C184 423 229 422 255 389" stroke="url(#violet)"/>
+ <path d="M257 111 C292 73 347 86 359 129 C403 125 431 165 418 205 C456 235 445 291 407 310 C420 353 389 390 348 386 C328 423 283 422 257 389" stroke="url(#aqua)"/>
+ <path d="M256 99 C220 154 222 193 256 246 C290 299 290 343 256 405" stroke="url(#peach)" stroke-width="22"/>
+</g>
+<path d="M169 178c21-20 48-20 69-3M343 178c-21-20-48-20-69-3M112 249c24 20 51 21 76 4M400 249c-24 20-51 21-76 4M142 327c23 15 47 16 68 2M370 327c-23 15-47 16-68 2" fill="none" stroke="#7652a4" stroke-width="13" stroke-linecap="round" opacity=".72"/>
+</svg>
