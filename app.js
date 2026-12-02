@@ -52,13 +52,153 @@ const FOODS=[
 ["Chile poblano",25,1,5.5,0.2,"pieza",120],
 ["Lechuga romana",17,1.2,3.3,0.3,"taza",47]
 ];
+// Sistema Mexicano de Alimentos Equivalentes: porciones y promedios por subgrupo.
+// Fuente: Guía de Alimentos para la Población Mexicana, anexos UNAM/Secretaría de Salud.
+// kcal, proteína, carbohidratos y grasa corresponden a UN EQUIVALENTE del subgrupo,
+// no a 100 g ni a un análisis individual del alimento.
+const SMAE_EQUIV=[
+["Amaranto tostado","Cereales y tubérculos sin grasa","1/4 taza",70,2,15,0],
+["Avena en hojuelas","Cereales y tubérculos sin grasa","1/3 taza",70,2,15,0],
+["Avena cocida","Cereales y tubérculos sin grasa","3/4 taza",70,2,15,0],
+["Arroz blanco cocido","Cereales y tubérculos sin grasa","1/2 taza",70,2,15,0],
+["Arroz integral cocido","Cereales y tubérculos sin grasa","1/2 taza",70,2,15,0],
+["Baguette","Cereales y tubérculos sin grasa","1/4 pieza",70,2,15,0],
+["Barrita de granola o avena","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Bolillo sin migajón","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Bollo de hamburguesa","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Camote","Cereales y tubérculos sin grasa","1/4 pieza",70,2,15,0],
+["Cereal de caja con azúcar","Cereales y tubérculos sin grasa","1/3 taza",70,2,15,0],
+["Cereal de caja sin azúcar","Cereales y tubérculos sin grasa","1/2 taza",70,2,15,0],
+["Elote cocido","Cereales y tubérculos sin grasa","1 1/2 pieza",70,2,15,0],
+["Elote blanco desgranado","Cereales y tubérculos sin grasa","1/2 taza",70,2,15,0],
+["Galleta María","Cereales y tubérculos sin grasa","5 piezas",70,2,15,0],
+["Galleta salada","Cereales y tubérculos sin grasa","4 piezas",70,2,15,0],
+["Granola baja en grasa","Cereales y tubérculos sin grasa","3 cucharadas",70,2,15,0],
+["Masa de maíz","Cereales y tubérculos sin grasa","50 g",70,2,15,0],
+["Palomitas naturales","Cereales y tubérculos sin grasa","3 tazas",70,2,15,0],
+["Pan árabe","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Pan de caja","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Pan integral","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Pan tostado","Cereales y tubérculos sin grasa","1 pieza",70,2,15,0],
+["Papa hervida","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Papa al horno","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Papa cocida","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Papa cambray","Cereales y tubérculos sin grasa","5 piezas",70,2,15,0],
+["Pasta hervida","Cereales y tubérculos sin grasa","1/2 taza",70,2,15,0],
+["Tortilla de maíz","Cereales y tubérculos sin grasa","1 pieza",70,2,15,0],
+["Tortilla de maíz azul","Cereales y tubérculos sin grasa","1 pieza",70,2,15,0],
+["Tortilla de harina","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
+["Tostada horneada","Cereales y tubérculos sin grasa","1 pieza",70,2,15,0],
+["Yuca","Cereales y tubérculos sin grasa","1/4 pieza",70,2,15,0],
+["Papas fritas","Cereales y tubérculos con grasa","6 piezas",115,2,15,5],
+["Puré de papa preparado","Cereales y tubérculos con grasa","1/2 taza",115,2,15,5],
+["Pan dulce","Cereales y tubérculos con grasa","1 pieza",115,2,15,5],
+["Tamal","Cereales y tubérculos con grasa","1/4 pieza",115,2,15,5],
+["Acelga cocida","Verduras","1/2 taza",25,2,4,0],
+["Acelga cruda","Verduras","2 tazas",25,2,4,0],
+["Alcachofa","Verduras","1 pieza",25,2,4,0],
+["Apio crudo","Verduras","2 tazas",25,2,4,0],
+["Champiñón cocido","Verduras","1 taza",25,2,4,0],
+["Chilacas","Verduras","3 piezas",25,2,4,0],
+["Cilantro","Verduras","2 tazas",25,2,4,0],
+["Col cruda","Verduras","1 1/2 taza",25,2,4,0],
+["Coliflor cocida","Verduras","1 taza",25,2,4,0],
+["Ejotes cocidos","Verduras","1/2 taza",25,2,4,0],
+["Espárragos crudos","Verduras","6 piezas",25,2,4,0],
+["Espinaca cocida","Verduras","1/2 taza",25,2,4,0],
+["Espinaca cruda","Verduras","2 tazas",25,2,4,0],
+["Flor de calabaza cocida","Verduras","1 taza",25,2,4,0],
+["Huitlacoche cocido","Verduras","5 cucharadas",25,2,4,0],
+["Lechuga","Verduras","3 tazas",25,2,4,0],
+["Nopal cocido","Verduras","1 taza",25,2,4,0],
+["Pepino rebanado","Verduras","1 1/2 taza",25,2,4,0],
+["Pimiento morrón","Verduras","1 pieza",25,2,4,0],
+["Rábano","Verduras","1 taza",25,2,4,0],
+["Pico de gallo","Verduras","1/2 taza",25,2,4,0],
+["Berenjena","Verduras","1 taza",25,2,4,0],
+["Brócoli cocido","Verduras","1/2 taza",25,2,4,0],
+["Calabacita cocida","Verduras","1/2 taza",25,2,4,0],
+["Chayote cocido","Verduras","1/2 pieza",25,2,4,0],
+["Jícama picada","Verduras","1/2 taza",25,2,4,0],
+["Jitomate bola","Verduras","1 pieza",25,2,4,0],
+["Zanahoria picada","Verduras","1/2 taza",25,2,4,0],
+["Arándano","Frutas","1/2 taza",60,0,15,0],
+["Chabacano","Frutas","4 piezas",60,0,15,0],
+["Ciruela","Frutas","3 piezas",60,0,15,0],
+["Dátil","Frutas","2 piezas",60,0,15,0],
+["Durazno","Frutas","2 piezas chicas",60,0,15,0],
+["Fresa rebanada","Frutas","1 taza",60,0,15,0],
+["Guayaba","Frutas","3 piezas",60,0,15,0],
+["Higo","Frutas","2 piezas",60,0,15,0],
+["Kiwi","Frutas","1 1/2 pieza",60,0,15,0],
+["Mandarina chica","Frutas","2 piezas",60,0,15,0],
+["Mango ataulfo","Frutas","1/2 pieza",60,0,15,0],
+["Manzana chica","Frutas","1 pieza",60,0,15,0],
+["Melón picado","Frutas","1 taza",60,0,15,0],
+["Naranja","Frutas","1 pieza",60,0,15,0],
+["Papaya picada","Frutas","1 taza",60,0,15,0],
+["Pera","Frutas","1/2 pieza",60,0,15,0],
+["Piña picada","Frutas","3/4 taza",60,0,15,0],
+["Plátano tabasco","Frutas","1/2 pieza",60,0,15,0],
+["Sandía picada","Frutas","1 taza",60,0,15,0],
+["Toronja","Frutas","1 pieza",60,0,15,0],
+["Uva roja o verde","Frutas","15 piezas",60,0,15,0],
+["Zarzamora","Frutas","1 taza",60,0,15,0],
+["Atún en agua","Origen animal muy bajo en grasa","40 g",40,7,0,1],
+["Bistec de res","Origen animal muy bajo en grasa","30 g",40,7,0,1],
+["Camarón cocido","Origen animal muy bajo en grasa","5 piezas",40,7,0,1],
+["Clara de huevo","Origen animal muy bajo en grasa","2 piezas",40,7,0,1],
+["Pechuga de pollo cocida","Origen animal muy bajo en grasa","30 g",40,7,0,1],
+["Pechuga de pollo a la plancha","Origen animal muy bajo en grasa","30 g",40,7,0,1],
+["Pescado en filete","Origen animal muy bajo en grasa","40 g",40,7,0,1],
+["Queso cottage","Origen animal muy bajo en grasa","3 cucharadas",40,7,0,1],
+["Carne de cerdo","Origen animal bajo en grasa","40 g",55,7,0,3],
+["Cecina","Origen animal bajo en grasa","30 g",55,7,0,3],
+["Atún en aceite","Origen animal bajo en grasa","30 g",55,7,0,3],
+["Jamón de pavo","Origen animal moderado en grasa","2 rebanadas",75,7,0,5],
+["Lomo de cerdo","Origen animal moderado en grasa","40 g",75,7,0,5],
+["Queso panela","Origen animal moderado en grasa","40 g",75,7,0,5],
+["Salmón","Origen animal moderado en grasa","30 g",75,7,0,5],
+["Huevo entero","Origen animal moderado en grasa","1 pieza",75,7,0,5],
+["Chicharrón","Origen animal alto en grasa","12 g",100,7,0,8],
+["Nuggets de pollo","Origen animal alto en grasa","2 piezas",100,7,0,8],
+["Pollo rostizado","Origen animal alto en grasa","50 g",100,7,0,8],
+["Queso Oaxaca","Origen animal alto en grasa","30 g",100,7,0,8],
+["Leche descremada","Leche descremada","1 taza",95,9,12,2],
+["Yogur light","Leche descremada","3/4 taza",95,9,12,2],
+["Leche entera","Leche entera","1 taza",150,9,12,8],
+["Yogur natural","Leche entera","1 taza",150,9,12,8],
+["Frijol negro cocido","Leguminosas","1/2 taza",120,8,20,1],
+["Garbanzo cocido","Leguminosas","1/2 taza",120,8,20,1],
+["Lentejas cocidas","Leguminosas","1/2 taza",120,8,20,1],
+["Soya cocida","Leguminosas","1/3 taza",120,8,20,1],
+["Aguacate","Grasas con proteína","1/3 pieza",70,3,3,5],
+["Almendras","Grasas con proteína","10 piezas",70,3,3,5],
+["Cacahuates","Grasas con proteína","14 piezas",70,3,3,5],
+["Nuez","Grasas con proteína","3 piezas",70,3,3,5],
+["Aceite de oliva","Grasas sin proteína","1 cucharadita",45,0,0,5],
+["Aceite de canola","Grasas sin proteína","1 cucharadita",45,0,0,5],
+["Mantequilla","Grasas sin proteína","1 1/2 cucharaditas",45,0,0,5],
+["Crema","Grasas sin proteína","1 cucharada",45,0,0,5],
+["Azúcar","Azúcares sin grasa","2 1/2 cucharaditas",40,0,10,0],
+["Miel","Azúcares sin grasa","2 cucharaditas",40,0,10,0],
+["Mermelada","Azúcares sin grasa","2 1/2 cucharaditas",40,0,10,0],
+["Cajeta","Azúcares sin grasa","1 1/2 cucharadas",40,0,10,0],
+["Chocolate amargo","Azúcares con grasa","1/3 pieza",85,0,10,5],
+["Helado de leche","Azúcares con grasa","1/3 taza",85,0,10,5],
+["Mole poblano","Azúcares con grasa","1 cucharada",85,0,10,5],
+["Agua mineral","Alimentos libres de energía","1 taza",0,0,0,0],
+["Café americano sin azúcar","Alimentos libres de energía","1 taza",0,0,0,0],
+["Té sin azúcar","Alimentos libres de energía","1 taza",0,0,0,0],
+["Vinagre","Alimentos libres de energía","1 cucharadita",0,0,0,0]
+];
 const DBKEY="nutritrack_data", CUSTOMKEY="nutritrack_custom_foods", MEASUREKEY="nutritrack_measurements";let measurements=[];try{measurements=JSON.parse(localStorage.getItem(MEASUREKEY)||"[]")}catch{measurements=[]}
 const localDateKey=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"),key=()=>localDateKey(new Date()),load=()=>{try{return JSON.parse(localStorage.getItem(DBKEY)||"{}")}catch{return {}}},save=d=>localStorage.setItem(DBKEY,JSON.stringify(d)),el=id=>document.getElementById(id),fmt=n=>Math.round(n||0).toLocaleString("es-MX");
 let db=load(),editing=null,parsedMeal=null,customFoods=JSON.parse(localStorage.getItem(CUSTOMKEY)||"[]");
 function day(){db[key()]??={meals:[],water:0,workout:false};return db[key()]}function sum(k){return day().meals.reduce((s,m)=>s+(Number(m[k])||0),0)}function pct(v,t){return Math.min(100,Math.max(0,v/t*100))}function bar(id,v,t){el(id).style.width=pct(v,t)+"%"}function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
-const allFoods=()=>FOODS.concat(customFoods.map(x=>[x.name,x.kcal,x.protein,x.carbs,x.fat,x.unit,x.unitGrams||0]));
+const allFoods=()=>FOODS.concat(SMAE_EQUIV.map(x=>[x[0],x[3],x[4],x[5],x[6],"equiv",1]),customFoods.map(x=>[x.name,x.kcal,x.protein,x.carbs,x.fat,x.unit,x.unitGrams||0]));
 function findFood(name){return allFoods().find(f=>f[0].toLowerCase()===name.toLowerCase())}
-function nutrientEstimate(food,qty,unit){let f=findFood(food);if(!f)return null;let grams;if(unit==="g"||unit==="ml")grams=+qty;else if(unit==="cucharada")grams=+qty*15;else if(unit==="cucharadita")grams=+qty*5;else if(unit===f[5])grams=+qty*(f[6]||100);else grams=+qty*(f[6]||100);let factor=grams/100;return {kcal:f[1]*factor,protein:f[2]*factor,carbs:f[3]*factor,fat:f[4]*factor,grams}}
+function nutrientEstimate(food,qty,unit){let f=findFood(food);if(!f)return null;if(f[5]==="equiv"){if(unit!=="equiv")return null;let n=+qty;return {kcal:f[1]*n,protein:f[2]*n,carbs:f[3]*n,fat:f[4]*n,grams:null,equivalents:n}}let grams;if(unit==="g"||unit==="ml")grams=+qty;else if(unit==="cucharada")grams=+qty*15;else if(unit==="cucharadita")grams=+qty*5;else if(unit===f[5])grams=+qty*(f[6]||100);else grams=+qty*(f[6]||100);let factor=grams/100;return {kcal:f[1]*factor,protein:f[2]*factor,carbs:f[3]*factor,fat:f[4]*factor,grams}}
 function score(){let k=sum("kcal"),p=sum("protein"),c=sum("carbs"),f=sum("fat"),w=day().water,train=day().workout;let cal=Math.max(0,2-Math.abs(k-TARGET.kcal)/TARGET.kcal*2),prot=Math.min(2,p/TARGET.protein*2),macro=Math.min(1,c/TARGET.carbs)+Math.min(1,f/TARGET.fat),hyd=Math.min(1,w/TARGET.water),act=train?1.5:0,qual=k>0?1:0;return Math.min(10,cal+prot+macro+hyd+act+qual)}
 function workoutSummary(w){if(!w)return "Sin registrar";if(typeof w!=="object")return "Entrenamiento registrado ✓";const cardio=(w.cardio||[]).filter(x=>x&&x.type&&x.minutes>0),cm=cardio.reduce((s,x)=>s+(+x.minutes||0),0),sm=+w.strengthMinutes||0,total=cm+sm,groups=w.groups||[],details=cardio.map(x=>x.type+" "+x.minutes+" min").join(" · ");if(!total&&!groups.length)return "Sesión registrada ✓";return '<div class="workout-summary"><div class="workout-total"><strong>'+total+' min</strong><small>Actividad total</small></div>'+(cm?'<div class="workout-part cardio-part"><span class="workout-icon">🏃</span><div><b>Cardio · '+cm+' min</b><small>'+details+'</small></div></div>':'')+(sm?'<div class="workout-part strength-part"><span class="workout-icon">💪</span><div><b>Fuerza · '+sm+' min</b><small>'+groups.join(" · ")+'</small></div></div>':'')+(groups.length&&sm===0?'<div class="workout-tags">'+groups.map(g=>'<span>'+g+'</span>').join("")+'</div>':'')+(w.intensity?'<span class="workout-intensity">'+w.intensity+'</span>':'')+'</div>'}
 function render(){let d=day(),k=sum("kcal"),p=sum("protein"),c=sum("carbs"),f=sum("fat"),s=score();el("dateLabel").textContent=new Date().toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"});el("kcal").textContent=fmt(k);el("kcalPercent").textContent=Math.round(pct(k,TARGET.kcal))+"%";bar("kcalBar",k,TARGET.kcal);el("remainingKcal").textContent=fmt(Math.max(0,TARGET.kcal-k));el("kcalGoalLabel").textContent=" / "+fmt(TARGET.kcal)+" kcal";el("protein").textContent=fmt(p)+" / "+fmt(TARGET.protein)+" g";el("carbs").textContent=fmt(c)+" / "+fmt(TARGET.carbs)+" g";el("fat").textContent=fmt(f)+" / "+fmt(TARGET.fat)+" g";bar("proteinBar",p,TARGET.protein);bar("carbsBar",c,TARGET.carbs);bar("fatBar",f,TARGET.fat);el("waterLabel").textContent=(d.water/1000).toFixed(2)+" / "+(TARGET.water/1000).toFixed(1)+" L";bar("waterBar",d.water,TARGET.water);el("workoutStatus").innerHTML=workoutSummary(d.workout);el("toggleWorkout").textContent=d.workout?"Editar sesión":"Registrar entrenamiento";el("score").textContent=s.toFixed(1);el("scoreTitle").textContent=s>=8?"Excelente consistencia":s>=5?"Vas construyendo tu día":"Tu día apenas comienza";el("scoreAdvice").textContent=s>=8?"Mantén el patrón y prioriza recuperación.":s>=5?"Revisa qué objetivo está más lejos y ajusta la siguiente comida.":"Registra tus comidas, agua y actividad para calcular tu puntuación.";
@@ -94,7 +234,7 @@ function parseMealText(text){
  // Split only when next ingredient begins with an explicit quantity, preserving compound food names.
  let parts=cleaned.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
  parts=parts.flatMap(s=>s.split(new RegExp("\\s+(?:y|con)\\s+(?="+qPattern+"\\b)","i")).map(x=>x.trim()).filter(Boolean));
- function lookup(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);return foods.find(f=>normalizeFoodText(f[0])===target)||null}
+ function lookup(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);return foods.find(f=>normalizeFoodText(f[0])===target)||SMAE_EQUIV.map(x=>[x[0],x[3],x[4],x[5],x[6],"equiv",1]).find(f=>normalizeFoodText(f[0])===target)||null}
  for(const part of parts){
   const m=part.match(new RegExp("^("+qPattern+")\\s*(.*?)$","i"));
   let qty,rest,unit="";
@@ -117,8 +257,10 @@ function parseMealText(text){
   if(!food){unknown.push({text:part,reason:"Alimento fuera del catálogo"});continue}
   if(!unit)unit=food[5];
   const finalUnit=unit==="kg"?"g":unit,finalQty=unit==="kg"?qty*1000:qty;
-  const est=nutrientEstimate(food[0],finalQty,finalUnit);
-  if(est)parsed.push({food:food[0],qty:finalQty,unit:finalUnit,...est});else unknown.push({text:part,reason:"No se pudo calcular la porción"});
+  const effectiveUnit=food[5]==="equiv"?(unit?unit:"equiv"):finalUnit;
+  const effectiveQty=food[5]==="equiv"?(unit?qty:qty):finalQty;
+  const est=nutrientEstimate(food[0],effectiveQty,effectiveUnit);
+  if(est)parsed.push({food:food[0],qty:effectiveQty,unit:effectiveUnit,...est});else unknown.push({text:part,reason:food[5]==="equiv"?"La guía registra este alimento por equivalente; indica el equivalente completo, no gramos o tazas.":"No se pudo calcular la porción"});
  }
  return {parsed,unknown};
 }
