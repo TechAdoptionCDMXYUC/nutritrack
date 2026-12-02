@@ -234,7 +234,7 @@ function parseMealText(text){
  // Split only when next ingredient begins with an explicit quantity, preserving compound food names.
  let parts=cleaned.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
  parts=parts.flatMap(s=>s.split(new RegExp("\\s+(?:y|con)\\s+(?="+qPattern+"\\b)","i")).map(x=>x.trim()).filter(Boolean));
- function lookup(raw){const n=normalizeFoodText(raw),mapped=aliases[n]||raw,target=normalizeFoodText(mapped);const direct=foods.find(f=>normalizeFoodText(f[0])===target)||SMAE_EQUIV.map(x=>[x[0],x[3],x[4],x[5],x[6],"equiv",1]).find(f=>normalizeFoodText(f[0])===target);if(direct)return direct;const candidates=foods.concat(SMAE_EQUIV.map(x=>[x[0],x[3],x[4],x[5],x[6],"equiv",1]));return candidates.find(f=>{const fn=normalizeFoodText(f[0]);return fn.startsWith(target+" ")||target.startsWith(fn+" ")})||null}
+ function lookup(raw){const n=normalizeFoodText(raw),alias=Object.entries(aliases).find(([k])=>normalizeFoodText(k)===n),mapped=alias?alias[1]:raw,target=normalizeFoodText(mapped),smaeFoods=SMAE_EQUIV.map(x=>[x[0],x[3],x[4],x[5],x[6],"equiv",1]);const directSmae=smaeFoods.find(f=>normalizeFoodText(f[0])===target)||smaeFoods.find(f=>{const fn=normalizeFoodText(f[0]);return fn.startsWith(target+" ")||target.startsWith(fn+" ")});if(directSmae)return directSmae;const direct=foods.find(f=>normalizeFoodText(f[0])===target);if(direct)return direct;const candidates=foods.concat(smaeFoods);return candidates.find(f=>{const fn=normalizeFoodText(f[0]);return fn.startsWith(target+" ")||target.startsWith(fn+" ")})||null}
  for(const part of parts){
   const m=part.match(new RegExp("^("+qPattern+")\\s*(.*?)$","i"));
   let qty,rest,unit="";
