@@ -77,7 +77,7 @@ const SMAE_EQUIV=[
 ["Masa de maíz","Cereales y tubérculos sin grasa","50 g",70,2,15,0],
 ["Palomitas naturales","Cereales y tubérculos sin grasa","3 tazas",70,2,15,0],
 ["Pan árabe","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
-["Pan de caja","Cereales y tubérculos sin grasa","1 rebanada",70,2,15,0],
+["Pan de caja","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
 ["Pan integral","Cereales y tubérculos sin grasa","1 rebanada",70,2,15,0],
 ["Pan tostado","Cereales y tubérculos sin grasa","1 rebanada",70,2,15,0],
 ["Papa hervida","Cereales y tubérculos sin grasa","1/2 pieza",70,2,15,0],
