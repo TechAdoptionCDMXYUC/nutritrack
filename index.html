@@ -13,6 +13,20 @@
 <label>Describe todo lo que comiste<textarea id="mealText" rows="4" placeholder="Ej. 3 huevos, 80 ml de claras, 2 rebanadas de pan y 1 taza de melón"></textarea></label>
 <button type="button" id="analyzeMeal" class="secondary">✨ Analizar comida</button>
 <div id="parsedPreview" class="preview-box" hidden></div>
+<section id="mealItemsEditor" class="meal-items-editor" hidden>
+ <div class="catalog-toolbar"><strong>Alimentos de esta comida</strong><span id="mealItemsTotal" class="muted"></span></div>
+ <div id="mealItemsList" class="meal-items-list"></div>
+ <div class="catalog-panel">
+  <div class="catalog-toolbar"><strong>Catálogo de alimentos</strong><button type="button" id="toggleCatalog" class="secondary catalog-open">Ver catálogo</button></div>
+  <div id="catalogBrowser" hidden>
+   <label>Buscar alimento<input id="catalogSearch" type="search" placeholder="Ej. huevo, tortilla, pollo…"></label>
+   <label>Categoría<select id="catalogCategory"><option value="">Todas las categorías</option></select></label>
+   <label>Alimento<select id="catalogFood"></select></label>
+   <div class="formgrid"><label>Cantidad<input id="catalogQty" type="number" min=".1" step=".1" value="1"></label><label>Unidad<select id="catalogUnit"><option value="g">g</option><option value="ml">ml</option><option value="pieza">pieza</option><option value="taza">taza</option><option value="cucharada">cucharada</option><option value="cucharadita">cucharadita</option><option value="scoop">scoop</option><option value="lata">lata</option><option value="rebanada">rebanada</option><option value="equiv">equivalente</option></select></label></div>
+   <button type="button" id="addCatalogFood" class="primary">Agregar a la comida</button>
+  </div>
+ </div>
+</section>
 <div class="manual-note">Puedes registrar un alimento individual desde el modo manual si no lo reconoce el catálogo.</div>
 <details class="manual-entry"><summary>Registro manual de un alimento</summary>
 <label>Alimento<input id="foodName" list="foodOptions" placeholder="Nombre del alimento" autocomplete="off" required><datalist id="foodOptions"></datalist></label>
