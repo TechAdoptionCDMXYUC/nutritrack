@@ -1,5 +1,5 @@
-const CACHE="nutritrack-v77";
-const FILES=["./","./index.html","./styles.css?v=77","./app.js","./manifest.json","./icon.svg","./apple-touch-icon.png"];
+const CACHE="nutritrack-v78";
+const FILES=["./","./index.html","./styles.css?v=78","./app.js","./manifest.json","./icon.svg?v=78","./apple-touch-icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
