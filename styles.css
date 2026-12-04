@@ -84,3 +84,67 @@ dialog{background:#fffcf7;color:#3b302b;border-color:#e8dfd3;box-shadow:0 20px 6
 
 /* Itemized meal editor and in-dialog food catalog */
 .meal-items-editor{margin:14px 0;padding:12px;border:1px solid var(--line,#e8ded3);border-radius:16px;background:#fffdf9}.catalog-toolbar,.meal-item-edit-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.catalog-toolbar{margin-bottom:10px}.meal-items-list{display:grid;gap:8px}.meal-item-edit{padding:10px;border:1px solid #eee4d9;border-radius:12px;background:#fff}.meal-item-edit strong{font-size:13px}.meal-item-edit small{display:block;margin-top:7px;color:var(--muted);font-size:11px}.meal-item-edit .formgrid{margin-top:7px}.remove-meal-item{border:0;border-radius:9px;background:#fbe9e6;color:#a65c51;font-size:20px;width:32px;height:32px}.catalog-panel{margin-top:14px;padding-top:12px;border-top:1px solid #eadfd4}.catalog-open{padding:8px 12px}.catalog-panel label{display:block;margin:9px 0}.catalog-panel input,.catalog-panel select{width:100%}.catalog-panel .primary{width:100%;margin-top:8px}
+
+
+/* NutriTrack approved light visual system — faithful reference restoration */
+:root{color-scheme:light;--bg:#f5f1e8;--panel:#fffdf9;--panel2:#ebe5d9;--text:#4b3d35;--muted:#91877f;--accent:#b99bdc;--line:#e9e1d6}
+html,body{background:#f5f1e8!important;color:#4b3d35!important}
+body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{max-width:820px;padding:26px 22px 18px;min-height:108px}
+.brand{gap:15px}.brand-icon{width:72px;height:72px;border-radius:22px;box-shadow:none;background:#fffdf9}
+.brand h1{font-size:27px;font-weight:800;color:#45372f}.brand p{font-size:17px;color:#91877f}
+.privacy{font-size:14px;color:#81776e;background:#e9e3d8;padding:10px 15px}
+main{max-width:820px;padding:0 22px;gap:16px}
+.view-nav{background:#eae5da;border:0;border-radius:28px;padding:8px;gap:8px;position:relative;top:auto;backdrop-filter:none}
+.view-tab{color:#887f76;font-size:18px;padding:16px 12px;border-radius:22px}
+.view-tab.active{background:#fffdf8;color:#493b33;box-shadow:0 3px 12px #6b58451a}
+.card{background:#fffdf9;border:1.5px solid #e9e1d6;border-radius:30px;padding:25px 27px;box-shadow:0 4px 18px #6b58450a}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f0e6fa 0%,#f7f1fb 100%);border-color:#e7d8f5;min-height:255px;padding:34px 30px}
+.hero:after{content:"🍊";position:absolute;right:35px;top:62px;font-size:100px;opacity:.16;filter:saturate(.7);pointer-events:none}
+.eyebrow{font-size:14px;letter-spacing:.16em;color:#9583a7;font-weight:800}
+.calrow{position:relative;z-index:1;margin:24px 0 18px;align-items:baseline}
+.calrow strong{font-size:76px;line-height:1;color:#5b466c;letter-spacing:-.055em}
+.calrow>div>span{font-size:25px;color:#9889a3}
+.calrow .pill{font-size:18px!important;background:#e5d4f3;color:#624c76!important;padding:13px 18px}
+.hero .progress{height:13px;background:#e4d9ec;margin:18px 0 22px}
+.hero .progress span{background:#b99bdc}
+.remaining{font-size:17px;color:#93877e}.remaining strong{font-size:20px;color:#4c3f37}
+.section-head{margin-bottom:20px}.section-head h2{font-size:23px;color:#4b3d35}.muted{color:#9b9188;font-size:16px}
+.card:has(>.macro){padding:27px 28px}
+.macro{background:#fffaf4;border:1.5px solid #eee4d8;border-radius:23px;padding:16px 18px}
+.macro+.macro{margin-top:13px}
+.macro-head{font-size:18px;color:#62564d}.macro-head b{font-size:18px;color:#796c62;font-weight:700}
+.macro .progress{height:12px;background:#eae5dc;margin:13px 0 2px}
+.progress.p span{background:#9d68bd}.progress.c span{background:#e98c69}.progress.f span{background:#e5b653}
+.grid2{gap:16px}
+.grid2 .card{padding:24px 22px;border-radius:30px;min-height:250px}
+.grid2 .card:first-child{background:linear-gradient(140deg,#e7f8f6,#f4fcfb);border-color:#ccefeb}
+.grid2 .card:first-child h2,.grid2 .card:first-child .water{color:#278f96}
+.grid2 .card:last-child{background:linear-gradient(140deg,#fff0e4,#fffaf4);border-color:#f2ddcc}
+.grid2 .card:last-child h2{color:#55443a}
+.water{font-size:30px;color:#278f96;margin:14px 0 18px}
+.grid2 .progress{height:12px;background:#d4efec;margin:10px 0 20px}
+.grid2 .card:last-child .progress{background:#efe4d9}
+.water-actions{grid-template-columns:1fr 1fr;gap:10px}
+button{border-radius:17px;color:#51443a}
+.secondary{background:#ece5d9;color:#594c42;border:1px solid #e4d9ca}
+.primary,.add{background:#e5d9f0;color:#5c4770}
+.grid2 .secondary{padding:15px 8px;font-size:17px}
+.grid2 .card:last-child .secondary{min-height:88px}
+.status{font-size:19px;color:#92735d}
+.scorecard{background:#fffaf2;border-style:dashed;border-width:2px;border-color:#e8dfd3}
+.scoreline>strong{font-size:54px;color:#b99bdc;background:#f0e6f8;border-radius:26px;padding:16px}
+.scoreline b{font-size:20px;color:#4b3d35}.scoreline p{font-size:17px;color:#91877f}
+.smart-close-card,.data-card,.dashboard-insights-card,.monthly-review-card,.body-progress-card,.training-week-card,.weekly-hero{background:#fffdf9}
+.week-stat{background:#f5f0e8;border:1px solid #e9e1d6}.week-stat strong{color:#6b5480}
+.preview-box{background:#f5eef9;border:1px solid #e5d8ef;color:#574567}
+.preview-title,.preview-box strong,.preview-box b{color:#6a5480}
+.tiny{background:#eee5f5;color:#624d76}.tiny.danger{background:#fae9e5;color:#9c5145}
+.meal-textarea{background:#fffdf9;border:1px solid #e9e1d6;color:#4b3d35}
+.manual-entry{border-color:#e9e1d6;color:#81776e}
+input,select,textarea{background:#fffdf9;color:#4b3d35;border-color:#e9e1d6}
+dialog{background:#fffdf9;color:#4b3d35;border-color:#e9e1d6}
+.dialog-head h2,.data-card h2{color:#4b3d35}
+.week-row,.meal-item{border-color:#e9e1d6}
+@media(min-width:600px){main{grid-template-columns:1fr 1fr}.view-nav{grid-column:1/-1}.view{grid-column:1/-1}}
+@media(max-width:520px){.top{padding:22px 18px 16px}.brand-icon{width:62px;height:62px}.brand h1{font-size:24px}.privacy{font-size:12px;padding:8px 10px}main{padding:0 14px;gap:13px}.view-tab{font-size:16px;padding:14px 7px}.card{padding:21px 20px;border-radius:27px}.hero{padding:29px 24px;min-height:230px}.calrow strong{font-size:66px}.calrow>div>span{font-size:21px}.hero:after{right:22px;top:70px;font-size:82px}.section-head h2{font-size:21px}.macro{padding:14px 15px}.macro-head,.macro-head b{font-size:16px}.grid2{gap:12px}.grid2 .card{padding:19px 16px;min-height:245px}.grid2 .section-head h2{font-size:19px}.water{font-size:25px}.grid2 .secondary{font-size:15px}.scoreline>strong{font-size:46px;padding:13px}.scoreline b{font-size:18px}.scoreline p{font-size:15px}}
